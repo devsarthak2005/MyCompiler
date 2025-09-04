@@ -1,0 +1,11 @@
+let num: int = 10;
+let flag: bool = true;
+
+if (num > 5) {
+    flag = false;
+    num = num * 2;
+} else {
+    num = num + 5;
+}
+
+let result: int = num + 15;

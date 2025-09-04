@@ -1,0 +1,12 @@
+let x: int = 42;
+let y: bool = true;
+let z: int = x + 8;
+
+if (x > 40) {
+    y = false;
+    z = z * 2;
+} else {
+    z = z + 10;
+}
+
+let final_result: int = z - x;

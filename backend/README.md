@@ -1,0 +1,274 @@
+# MyLang Compiler
+
+A complete compiler implementation for the **MyLang** programming language that compiles to Python. This project demonstrates all the key phases of compiler construction: lexical analysis, syntax analysis, semantic analysis, and code generation.
+
+## Features
+
+- **Complete compiler pipeline**: Lexer → Parser → Semantic Analyzer → Code Generator
+- **Strong type checking**: Ensures type safety with comprehensive error reporting
+- **Clean Python output**: Generates readable, executable Python code
+- **Comprehensive error handling**: Detailed error messages with line/column information
+- **Command-line interface**: Easy-to-use compiler with multiple options
+
+## MyLang Language Specification
+
+### Supported Features
+
+#### Data Types
+- `int`: Integer numbers
+- `bool`: Boolean values (true/false)
+
+#### Operators
+- **Arithmetic**: `+`, `-`, `*`, `/`
+- **Comparison**: `==`, `!=`, `<`, `>`
+- **Assignment**: `=`
+
+#### Keywords
+- `let`: Variable declaration
+- `if`, `else`: Conditional statements
+- `true`, `false`: Boolean literals
+- `int`, `bool`: Type annotations
+
+#### Syntax
+
+**Variable Declaration:**
+```mylang
+let variable_name: type = expression;
+```
+
+**Assignment:**
+```mylang
+variable_name = expression;
+```
+
+**If-Else Statement:**
+```mylang
+if (condition) {
+    statements
+} else {
+    statements
+}
+```
+
+**Comments:**
+```mylang
+// This is a single-line comment
+```
+
+### Example Program
+
+```mylang
+let x: int = 10;
+let y: bool = true;
+
+if (x > 5) {
+    y = false;
+    x = x * 2;
+} else {
+    x = x + 1;
+}
+
+let result: int = x + 15;
+```
+
+## Compiler Architecture
+
+The compiler is organized into five main components:
+
+### 1. Lexer (`lexer.py`)
+- **Purpose**: Converts source code into tokens
+- **Features**:
+  - Recognizes keywords, identifiers, operators, and literals
+  - Handles comments and whitespace
+  - Provides detailed position information for error reporting
+
+### 2. AST Nodes (`ast_nodes.py`)
+- **Purpose**: Defines the Abstract Syntax Tree structure
+- **Features**:
+  - Comprehensive node types for all language constructs
+  - Visitor pattern support for traversal
+  - Clean string representations for debugging
+
+### 3. Parser (`parser.py`)
+- **Purpose**: Converts tokens into an AST
+- **Features**:
+  - Recursive descent parser with operator precedence
+  - Comprehensive syntax error reporting
+  - Support for all MyLang constructs
+
+### 4. Semantic Analyzer (`semantic_analyzer.py`)
+- **Purpose**: Performs type checking and semantic validation
+- **Features**:
+  - Symbol table management with scope handling
+  - Strong type checking with detailed error messages
+  - Detection of undeclared variables and type mismatches
+
+### 5. Code Generator (`code_generator.py`)
+- **Purpose**: Generates Python code from validated AST
+- **Features**:
+  - Clean, readable Python output
+  - Proper indentation and formatting
+  - Direct mapping from MyLang constructs to Python equivalents
+
+## Installation and Usage
+
+### Prerequisites
+- Python 3.8 or higher
+
+### Running the Compiler
+
+#### Command Line Usage
+
+```bash
+# Compile a MyLang file to Python
+python mylang_compiler.py input.mylang output.py
+
+# Compile with automatic output naming
+python mylang_compiler.py input.mylang
+
+# Verbose compilation
+python mylang_compiler.py --verbose input.mylang
+
+# Create a sample program
+python mylang_compiler.py --sample
+
+# Show help
+python mylang_compiler.py --help
+```
+
+#### Programmatic Usage
+
+```python
+from code_generator import PythonCodeGenerator
+
+# Compile source code
+source_code = """
+let x: int = 42;
+if (x > 40) {
+    x = x + 8;
+}
+"""
+
+compiler = PythonCodeGenerator()
+python_code, errors = compiler.compile(source_code)
+
+if not errors:
+    print("Generated Python code:")
+    print(python_code)
+else:
+    print("Compilation errors:")
+    for error in errors:
+        print(f"  {error}")
+```
+
+## Testing Each Component
+
+Each component can be tested independently:
+
+```bash
+# Test the lexer
+python lexer.py
+
+# Test the parser
+python parser.py
+
+# Test the semantic analyzer
+python semantic_analyzer.py
+
+# Test the code generator
+python code_generator.py
+```
+
+## File Structure
+
+```
+compiler/
+├── lexer.py              # Lexical analyzer
+├── ast_nodes.py          # AST node definitions
+├── parser.py             # Syntax analyzer
+├── semantic_analyzer.py  # Semantic analyzer
+├── code_generator.py     # Code generator
+├── mylang_compiler.py    # Main compiler interface
+├── example.mylang        # Example MyLang program
+├── sample.mylang         # Sample program
+└── README.md            # This file
+```
+
+## Example Compilation Process
+
+Given this MyLang program:
+```mylang
+let x: int = 10 + 5;
+let y: bool = x > 12;
+if (y) {
+    x = x * 2;
+}
+```
+
+The compiler generates this Python code:
+```python
+# Generated Python code from MyLang
+# This code was automatically generated by the MyLang compiler
+
+x = (10 + 5)
+
+y = (x > 12)
+
+if y:
+    x = (x * 2)
+```
+
+## Error Handling
+
+The compiler provides comprehensive error reporting at each phase:
+
+### Lexical Errors
+```
+Lexer error at line 2, column 5: Unknown character: '@'
+```
+
+### Syntax Errors
+```
+Parse error at line 3, column 8: Expected ';' after variable declaration
+```
+
+### Semantic Errors
+```
+Semantic error: Variable declaration for 'x': expected int, got bool
+Semantic error: Undefined variable: 'undeclared_var'
+```
+
+## Future Enhancements
+
+This compiler can be extended with:
+
+- **More data types**: `float`, `string`, `array`
+- **Functions**: Function definitions and calls
+- **Loops**: `for` and `while` loops
+- **Advanced operators**: Logical operators (`&&`, `||`, `!`)
+- **Standard library**: Built-in functions like `print()`, `input()`
+- **Optimization**: Dead code elimination, constant folding
+- **Different backends**: Compile to C, JavaScript, or machine code
+
+## Educational Value
+
+This compiler demonstrates key computer science concepts:
+
+- **Formal language theory**: Grammar definition and parsing
+- **Data structures**: Trees (AST), hash tables (symbol tables)
+- **Design patterns**: Visitor pattern for AST traversal
+- **Software engineering**: Modular design, error handling
+- **Type systems**: Static typing and type checking
+
+## Contributing
+
+This is an educational project. Feel free to:
+- Add new language features
+- Improve error messages
+- Add optimization passes
+- Create additional backends
+- Write more comprehensive tests
+
+## License
+
+This project is provided for educational purposes. Feel free to use and modify as needed.

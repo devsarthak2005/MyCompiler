@@ -1,0 +1,577 @@
+/* MyLang Compiler UI Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header Styles */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+}
+
+.header p {
+    font-size: 1.2rem;
+    color: #666;
+    font-weight: 300;
+}
+
+/* Main Content Layout */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    min-height: 600px;
+}
+
+/* Section Styles */
+.editor-section,
+.results-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.section-header {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: between;
+    align-items: center;
+}
+
+.section-header h2,
+.section-header h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    flex: 1;
+}
+
+.section-header i {
+    margin-right: 10px;
+}
+
+/* Editor Controls */
+.editor-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.example-select {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.example-select option {
+    background: #333;
+    color: white;
+}
+
+/* Code Editor */
+.editor-container {
+    position: relative;
+    flex: 1;
+    display: flex;
+}
+
+.code-editor {
+    flex: 1;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 20px 20px 20px 60px;
+    border: none;
+    outline: none;
+    resize: none;
+    background: #2d3748;
+    color: #e2e8f0;
+    tab-size: 4;
+    white-space: pre;
+    overflow-wrap: normal;
+    overflow-x: auto;
+}
+
+.line-numbers {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 50px;
+    background: #1a202c;
+    color: #718096;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 20px 10px;
+    text-align: right;
+    user-select: none;
+    border-right: 2px solid #4a5568;
+}
+
+/* Editor Footer */
+.editor-footer {
+    background: #f7fafc;
+    padding: 15px 20px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    border-top: 1px solid #e2e8f0;
+}
+
+.status {
+    margin-left: auto;
+    font-weight: 500;
+    color: #666;
+}
+
+.status.success {
+    color: #38a169;
+}
+
+.status.error {
+    color: #e53e3e;
+}
+
+.status.loading {
+    color: #3182ce;
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.btn-secondary {
+    background: #e2e8f0;
+    color: #4a5568;
+}
+
+.btn-secondary:hover {
+    background: #cbd5e0;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    background: #f7fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tab-button {
+    flex: 1;
+    padding: 15px 20px;
+    border: none;
+    background: none;
+    color: #718096;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-button:hover {
+    background: #edf2f7;
+    color: #4a5568;
+}
+
+.tab-button.active {
+    background: white;
+    color: #667eea;
+    border-bottom-color: #667eea;
+}
+
+.tab-button i {
+    margin-right: 8px;
+}
+
+/* Tab Content */
+.tab-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.tab-pane {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+}
+
+.tab-pane.active {
+    display: flex;
+}
+
+.tab-pane .section-header {
+    background: white;
+    color: #333;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 1rem;
+}
+
+/* Output Displays */
+.output-display {
+    flex: 1;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 20px;
+    margin: 0;
+    background: #2d3748;
+    color: #e2e8f0;
+    overflow: auto;
+}
+
+.tokens-display {
+    flex: 1;
+    padding: 20px;
+    overflow: auto;
+}
+
+.token {
+    display: inline-block;
+    margin: 4px 8px 4px 0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+}
+
+.token-KEYWORD { background: #e53e3e; color: white; }
+.token-IDENTIFIER { background: #3182ce; color: white; }
+.token-INTEGER { background: #38a169; color: white; }
+.token-OPERATOR { background: #d69e2e; color: white; }
+.token-PUNCTUATION { background: #805ad5; color: white; }
+.token-TYPE { background: #dd6b20; color: white; }
+.token-BOOLEAN { background: #319795; color: white; }
+
+.errors-display {
+    flex: 1;
+    padding: 20px;
+    overflow: auto;
+}
+
+.execution-display {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.execution-results {
+    flex: 1;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 20px;
+    background: #f8f9fa;
+    border: 1px solid #e2e8f0;
+    overflow: auto;
+    white-space: pre-wrap;
+}
+
+.variable-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.variable-table th,
+.variable-table td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.variable-table th {
+    background: #f1f5f9;
+    font-weight: 600;
+    color: #475569;
+}
+
+.variable-table td {
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+}
+
+.execution-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.execution-section h4 {
+    margin: 0 0 10px 0;
+    color: #4a5568;
+    font-size: 1rem;
+}
+
+.execution-log {
+    background: #f7fafc;
+    padding: 10px;
+    border-radius: 4px;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.error-message {
+    background: #fed7d7;
+    color: #c53030;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-left: 4px solid #e53e3e;
+    border-radius: 4px;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 0.9rem;
+}
+
+.warning-message {
+    background: #fef5e7;
+    color: #d69e2e;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-left: 4px solid #f6ad55;
+    border-radius: 4px;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 0.9rem;
+}
+
+.success-message {
+    background: #c6f6d5;
+    color: #2f855a;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-left: 4px solid #48bb78;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+/* Execution Result Styles */
+.execution-section {
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    background-color: #f7fafc;
+}
+
+.execution-section h4 {
+    margin-top: 0;
+    color: #2d3748;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.variable-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.variable-table th, 
+.variable-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.variable-table th {
+    background-color: #667eea;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.variable-table tr:nth-child(even) {
+    background-color: #edf2f7;
+}
+
+.variable-table tr:last-child td {
+    border-bottom: none;
+}
+
+.execution-log {
+    background-color: #1a202c;
+    color: #e2e8f0;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    padding: 16px;
+    border-radius: 6px;
+    white-space: pre-line;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 10px;
+    border: 1px solid #4a5568;
+}
+
+/* Print output styles */
+.print-output {
+    background-color: #2d3748;
+    color: #e2e8f0;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    padding: 16px;
+    border-radius: 6px;
+    margin-top: 10px;
+    border: 2px solid #667eea;
+    min-height: 80px;
+}
+
+.output-line {
+    padding: 4px 0;
+    border-left: 3px solid #667eea;
+    padding-left: 12px;
+    margin: 4px 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.print-output:empty::before {
+    content: "No program output";
+    color: #a0aec0;
+    font-style: italic;
+}
+
+.placeholder {
+    color: #a0aec0;
+    font-style: italic;
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* Loading Animation */
+.loading-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .container {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 640px) {
+    .section-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .editor-controls {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .editor-footer {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+    }
+    
+    .tabs {
+        overflow-x: auto;
+    }
+    
+    .tab-button {
+        white-space: nowrap;
+        min-width: 120px;
+    }
+}
